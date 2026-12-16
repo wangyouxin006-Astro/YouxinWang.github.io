@@ -1,0 +1,8 @@
+(()=>{
+const theme=document.getElementById('theme');
+function setTheme(dark){document.documentElement.dataset.theme=dark?'dark':'light';if(theme){theme.textContent=dark?'Light mode':'Dark mode';theme.setAttribute('aria-pressed',String(dark));}}
+let saved;try{saved=localStorage.getItem('yx-theme')}catch(e){}setTheme(saved==='dark');
+if(theme)theme.addEventListener('click',()=>{let dark=document.documentElement.dataset.theme!=='dark';setTheme(dark);try{localStorage.setItem('yx-theme',dark?'dark':'light')}catch(e){}});
+const buttons=[...document.querySelectorAll('[data-filter]')],papers=[...document.querySelectorAll('.paper')],search=document.getElementById('search'),count=document.getElementById('count'),empty=document.getElementById('no-results');
+if(search&&count&&empty){let kind='all';buttons.forEach(b=>{let k=b.dataset.filter;let n=papers.filter(p=>k==='all'||p.dataset.kind===k).length;b.textContent=(k==='all'?'All':k==='first'?'First author':'Co-author')+' ('+n+')';});function update(){const q=search.value.trim().toLowerCase();let n=0;for(const paper of papers){const visible=(kind==='all'||paper.dataset.kind===kind)&&paper.textContent.toLowerCase().includes(q);paper.hidden=!visible;if(visible)n++}count.textContent=n+' '+(n===1?'publication':'publications');empty.hidden=n!==0}buttons.forEach(b=>b.addEventListener('click',()=>{kind=b.dataset.filter;buttons.forEach(x=>x.setAttribute('aria-pressed',String(x===b)));update()}));search.addEventListener('input',update);update();}
+})();
