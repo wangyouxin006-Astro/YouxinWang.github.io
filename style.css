@@ -118,3 +118,35 @@ html[data-theme="light"] .tag{background:#fff}
   .contact-item{grid-template-columns:1fr;gap:4px}
   .paper{grid-template-columns:1fr;gap:8px}
 }
+
+/* Home page: compact desktop layout, full landscape artwork. */
+.home-page .page-main { padding: 20px 0; }
+.hero-home { min-height: max(0px, calc(100svh - 120px)); }
+.home-shell { grid-template-columns: minmax(0, 0.96fr) minmax(0, 1.04fr); gap: clamp(20px, 3vw, 36px); align-items: center; }
+.home-copy { min-width: 0; gap: 12px; }
+.home-copy h1 { font-size: clamp(2.5rem, 4.1vw, 3.8rem); line-height: 1.08; letter-spacing: -0.035em; margin: 0; }
+.home-copy .role { font-size: clamp(1.15rem, 1.85vw, 1.65rem); }
+.home-copy .affiliation { font-size: 1.03rem; line-height: 1.5; }
+.home-copy .hero-copy { font-size: 1rem; line-height: 1.55; }
+.home-copy .compact-metrics { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 9px; }
+.home-copy .metric { min-width: 0; padding: 10px 11px; }
+.home-copy .metric span { font-size: .79rem; }
+.home-copy .actions { gap: 9px; }
+.home-copy .action { min-width: 0; padding: 10px 14px; font-size: .9rem; }
+.home-copy .contact-inline { margin-top: 2px; padding: 14px 16px; }
+.home-copy .contact-inline h2 { font-size: 1.5rem; margin-bottom: 6px; }
+.home-copy .contact-grid { gap: 5px; }
+.home-copy .contact-item { grid-template-columns: 90px minmax(0,1fr); font-size: .86rem; gap: 8px; padding-top: 4px; overflow-wrap: anywhere; }
+.home-page .hero-figure-home { width: 100%; min-width: 0; height: auto; aspect-ratio: 16 / 9; margin: 0; align-self: center; border-radius: 20px; overflow: hidden; background: #051d39; box-shadow: var(--shadow); }
+.home-page .hero-figure-home .hero-art { display: block; width: 100%; height: 100%; max-height: none; aspect-ratio: 16 / 9; object-fit: contain; object-position: center; border: 0; border-radius: 0; box-shadow: none; }
+@media (max-width: 900px) {
+  .home-shell { grid-template-columns: minmax(0,1fr); }
+  .hero-home { min-height: 0; }
+  .home-copy h1 { font-size: clamp(2.4rem, 7vw, 3.5rem); }
+  .home-page .hero-figure-home { max-width: 720px; margin-inline: auto; }
+}
+@media (max-width: 460px) {
+  .home-copy .contact-item { grid-template-columns: 1fr; gap: 2px; }
+  .home-copy .metric { padding: 8px; }
+  .home-copy .metric span { font-size: .72rem; }
+}
